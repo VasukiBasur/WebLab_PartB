@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="center-header">
+            <span class="badge">2026 Registration</span>
+            <h2>Online Workshop Registration</h2>
+            <p class="subtitle">Complete the form below to reserve your spot</p>
+        </div>
+
+        <div id="errorBox" class="error-box"></div>
+
+        <form id="regForm" action="submit.php" method="POST">
+            <div class="form-group">
+                <label for="fullname">Full Name *</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone (10 digits) *</label>
+                    <input type="text" id="phone" name="phone" maxlength="10" placeholder="9876543210">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob">
+                </div>
+                <div class="form-group">
+                    <label for="course">Department / Course *</label>
+                    <select id="course" name="course">
+                        <option value="">-- Select Department --</option>
+                        <option value="Computer Science (CSE)">Computer Science (CSE)</option>
+                        <option value="Information Science (ISE)">Information Science (ISE)</option>
+                        <option value="Electronics & Comm. (ECE)">Electronics & Comm. (ECE)</option>
+                        <option value="AI & Machine Learning">AI & Machine Learning</option>
+                        <option value="Electrical and Electronics">Electrical and Electronics (EEE)</option>
+                        <option value="Mechanical">Mechanical (ME)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender *</label>
+                <div class="pill-group">
+                    <label class="pill"><input type="radio" name="gender" value="Female"> Female</label>
+                    <label class="pill"><input type="radio" name="gender" value="Male"> Male</label>
+                    <label class="pill"><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Technical Skills * <small class="hint">(Select or type below)</small></label>
+                <div class="pill-group">
+                    <label class="pill"><input type="checkbox" name="skills[]" value="HTML/CSS"> HTML/CSS</label>
+                    <label class="pill"><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+                    <label class="pill"><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+                    <label class="pill"><input type="checkbox" name="skills[]" value="Python"> Python</label>
+                    <label class="pill"><input type="checkbox" name="skills[]" value="Java"> Java</label>
+                </div>
+                <input type="text" id="other_skills" name="other_skills" class="mt-10" placeholder="Other skills (e.g., React, MySQL, C++)">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address / Short Bio</label>
+                <textarea id="address" name="address" rows="3" maxlength="150" placeholder="Enter your city or short bio..."></textarea>
+                <small id="charCount">0 / 150 characters</small>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-submit">Submit Application</button>
+                <button type="reset" id="resetBtn" class="btn-reset">Clear</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
